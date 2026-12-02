@@ -1,0 +1,144 @@
+
+.agent-chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+.agent-chat-toggle {
+  background: #171717;
+  color: #fff;
+  border: 1px solid #d92332;
+  border-radius: 30px;
+  padding: 15px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 25px #0003;
+}
+
+.agent-chat-toggle:hover {
+  background: #d92332;
+}
+
+.agent-chat-window {
+  width: 350px;
+  height: 470px;
+  max-height: 75vh;
+  margin-bottom: 14px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 35px #0003;
+}
+
+.agent-chat-header {
+  background: #171717;
+  color: #fff;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.agent-chat-header div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agent-chat-header span {
+  color: #ccc;
+  font-size: 12px;
+}
+
+.agent-chat-header button {
+  color: #fff;
+  background: none;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.agent-chat-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f7f7f7;
+}
+
+.agent-message {
+  max-width: 85%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.agent-message.assistant {
+  background: #fff;
+  color: #222;
+  align-self: flex-start;
+  border: 1px solid #e5e5e5;
+}
+
+.agent-message.user {
+  background: #171717;
+  color: #fff;
+  align-self: flex-end;
+}
+
+.agent-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #eee;
+}
+
+.agent-chat-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+}
+
+.agent-chat-form input:focus {
+  border-color: #d92332;
+}
+
+.agent-chat-form button {
+  background: #d92332;
+  color: #fff;
+  border: 0;
+  border-radius: 7px;
+  padding: 0 13px;
+  cursor: pointer;
+}
+
+.agent-chat-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .agent-chat {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .agent-chat-window {
+    width: calc(100vw - 24px);
+    height: 65vh;
+  }
+
+}
