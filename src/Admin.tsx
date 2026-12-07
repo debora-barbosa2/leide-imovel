@@ -11,6 +11,7 @@ type Property = {
   type: string
   city: string
   neighborhood: string | null
+  address?: string | null
   price: number
   description: string | null
   bedrooms: number
@@ -69,6 +70,7 @@ const emptyForm = {
   type: 'Casa',
   city: '',
   neighborhood: '',
+  address: '',
   price: '',
   description: '',
   bedrooms: '0',
@@ -420,6 +422,7 @@ export default function Admin() {
       type: property.type,
       city: property.city,
       neighborhood: property.neighborhood || '',
+      address: property.address || '',
       price: String(property.price),
       description: property.description || '',
       bedrooms: String(property.bedrooms ?? 0),
@@ -461,6 +464,7 @@ export default function Admin() {
         type: form.type,
         city: form.city.trim(),
         neighborhood: form.neighborhood.trim() || null,
+        address: form.address.trim() || null,
         price: Number(form.price),
         description: form.description.trim() || null,
         bedrooms: Number(form.bedrooms),
@@ -1478,6 +1482,16 @@ async function deleteVideo(video: { id: string; video_url: string }) {
                         value={form.neighborhood}
                         onChange={e => updateField('neighborhood', e.target.value)}
                       />
+                    </label>
+
+                    <label className="field-wide">
+                      Endereço exato para o mapa
+                      <input
+                        value={form.address}
+                        onChange={e => updateField('address', e.target.value)}
+                        placeholder="Ex.: Rua Exemplo, 123 - Bairro, Cidade - RS"
+                      />
+                      <small>Este endereço aparecerá publicamente no mapa do anúncio.</small>
                     </label>
 
                     <label>

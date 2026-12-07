@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import { supabase } from './lib/supabase'
 import Admin from './Admin'
+import PropertyDetails from './PropertyDetails'
 
 
 const WHATSAPP_NUMBER = '5551985255054'
@@ -16,6 +17,7 @@ type Property = {
   title: string
   city: string
   neighborhood: string | null
+  address?: string | null
   price: number
   description: string | null
   bedrooms: number
@@ -35,7 +37,6 @@ function App() {
   const [selectedCity, setSelectedCity] = useState('Todas')
   const [maxPrice, setMaxPrice] = useState('')
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null)
-  const [activeMediaIndex, setActiveMediaIndex] = useState(0)
   const [showInterestForm, setShowInterestForm] = useState(false)
   const [interestName, setInterestName] = useState('')
   const [interestPhone, setInterestPhone] = useState('')
@@ -143,33 +144,8 @@ useEffect(() => {
   const getImage = (property: Property) =>
     property.images?.[0]?.image_url || null
 
-  const selectedMedia = selectedProperty
-    ? [
-        ...(selectedProperty.images || []).map((image) => ({
-          type: 'image' as const,
-          url: image.image_url,
-        })),
-        ...(selectedProperty.videos || []).map((video) => ({
-          type: 'video' as const,
-          url: video.video_url,
-        })),
-      ]
-    : []
-
   function openProperty(property: Property) {
-    setActiveMediaIndex(0)
     setSelectedProperty(property)
-  }
-
-  function changeMedia(direction: number) {
-    setActiveMediaIndex((current) => {
-      if (selectedMedia.length === 0) return 0
-
-      return (
-        (current + direction + selectedMedia.length) %
-        selectedMedia.length
-      )
-    })
   }
 
 
@@ -448,7 +424,6 @@ useEffect(() => {
             className="back-button"
             onClick={() => {
               setSelectedProperty(null)
-              setActiveMediaIndex(0)
               setShowInterestForm(false)
             }}
           >
@@ -458,206 +433,74 @@ useEffect(() => {
           <span>LEIDE IMÓVEIS · VENDA</span>
         </div>
 
-        <section className="detail-page">
-          <div className="detail-gallery">
-            {selectedMedia.length > 0 ? (
-              <>
-                <div className="detail-carousel-main">
-                  {selectedMedia[activeMediaIndex]?.type === 'image' ? (
-                    <img
-                      src={selectedMedia[activeMediaIndex].url}
-                      alt={`${selectedProperty.title} - mídia ${activeMediaIndex + 1}`}
-                    />
-                  ) : (
-                    <video
-                      key={selectedMedia[activeMediaIndex].url}
-                      src={selectedMedia[activeMediaIndex].url}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      aria-label={`${selectedProperty.title} - vídeo ${activeMediaIndex + 1}`}
-                    />
-                  )}
+        <PropertyDetails
+          key={selectedProperty.id}
+          property={selectedProperty}
+          onInterest={() => setShowInterestForm(true)}
+        />
 
-                  {selectedMedia.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        className="detail-carousel-arrow detail-carousel-prev"
-                        onClick={() => changeMedia(-1)}
-                        aria-label="Mídia anterior"
-                      >
-                        ‹
-                      </button>
-
-                      <button
-                        type="button"
-                        className="detail-carousel-arrow detail-carousel-next"
-                        onClick={() => changeMedia(1)}
-                        aria-label="Próxima mídia"
-                      >
-                        ›
-                      </button>
-
-                      <span className="detail-carousel-counter">
-                        {activeMediaIndex + 1} / {selectedMedia.length}
-                      </span>
-                    </>
-                  )}
-                </div>
-
-                {selectedMedia.length > 1 && (
-                  <div className="detail-carousel-thumbnails">
-                    {selectedMedia.map((media, index) => (
-                      <button
-                        key={media.url}
-                        type="button"
-                        className={
-                          activeMediaIndex === index
-                            ? 'detail-carousel-thumb active'
-                            : 'detail-carousel-thumb'
-                        }
-                        onClick={() => setActiveMediaIndex(index)}
-                        aria-label={`Ver mídia ${index + 1}`}
-                      >
-                        {media.type === 'image' ? (
-                          <img src={media.url} alt="" />
-                        ) : (
-                          <span className="detail-video-thumb">▶ Vídeo</span>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="detail-gallery-placeholder">
-                Fotos e vídeos deste imóvel em breve
-              </div>
-            )}
-          </div>
-
-          <div className="detail-content">
-            <span className="property-type">{selectedProperty.type}</span>
-
-            <h1>{selectedProperty.title}</h1>
-
-            <p className="detail-location">
-              {getLocation(selectedProperty)}
-            </p>
-
-            <strong className="detail-price">
-              {formatPrice(selectedProperty.price)}
-            </strong>
-
-            <p className="detail-description">
-              {selectedProperty.description ||
-                'Entre em contato para saber mais sobre este imóvel.'}
-            </p>
-
-            <div className="detail-features">
-              {selectedProperty.type !== 'Terreno' && (
-                <>
-                  <div>
-                    <strong>{selectedProperty.bedrooms ?? 0}</strong>
-                    <span>Quartos</span>
-                  </div>
-
-                  <div>
-                    <strong>{selectedProperty.bathrooms ?? 0}</strong>
-                    <span>Banheiros</span>
-                  </div>
-
-                  <div>
-                    <strong>{selectedProperty.parking ?? 0}</strong>
-                    <span>Vagas</span>
-                  </div>
-                </>
-              )}
-
-              <div>
-                <strong>
-                  {selectedProperty.area
-                    ? `${selectedProperty.area} m²`
-                    : '—'}
-                </strong>
-                <span>Área</span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="primary-button"
-              onClick={() => setShowInterestForm(true)}
+        {showInterestForm && (
+          <div className="interest-modal-overlay">
+            <form
+              className="interest-modal"
+              onSubmit={(event) => {
+                event.preventDefault()
+                handlePropertyInterest(selectedProperty)
+              }}
             >
-              Tenho interesse neste imóvel <span>↗</span>
-            </button>
+              <button
+                type="button"
+                className="interest-modal-close"
+                onClick={() => setShowInterestForm(false)}
+                aria-label="Fechar formulário"
+              >
+                ×
+              </button>
 
-            {showInterestForm && (
-              <div className="interest-modal-overlay">
-                <form
-                  className="interest-modal"
-                  onSubmit={(event) => {
-                    event.preventDefault()
-                    handlePropertyInterest(selectedProperty)
-                  }}
-                >
-                  <button
-                    type="button"
-                    className="interest-modal-close"
-                    onClick={() => setShowInterestForm(false)}
-                    aria-label="Fechar formulário"
-                  >
-                    ×
-                  </button>
+              <span className="section-index">LEIDE IMÓVEIS</span>
 
-                  <span className="section-index">LEIDE IMÓVEIS</span>
+              <h2>Vamos conversar?</h2>
 
-                  <h2>Vamos conversar?</h2>
+              <p>
+                Informe seus dados para que a Leide possa identificar seu
+                interesse e continuar o atendimento.
+              </p>
 
-                  <p>
-                    Informe seus dados para que a Leide possa identificar seu
-                    interesse e continuar o atendimento.
-                  </p>
+              <label>
+                Seu nome
+                <input
+                  type="text"
+                  value={interestName}
+                  onChange={(event) => setInterestName(event.target.value)}
+                  placeholder="Digite seu nome"
+                  required
+                  minLength={2}
+                />
+              </label>
 
-                  <label>
-                    Seu nome
-                    <input
-                      type="text"
-                      value={interestName}
-                      onChange={(event) => setInterestName(event.target.value)}
-                      placeholder="Digite seu nome"
-                      required
-                      minLength={2}
-                    />
-                  </label>
+              <label>
+                Seu WhatsApp com DDD
+                <input
+                  type="tel"
+                  value={interestPhone}
+                  onChange={(event) => setInterestPhone(event.target.value)}
+                  placeholder="Ex.: (51) 99999-9999"
+                  required
+                />
+              </label>
 
-                  <label>
-                    Seu WhatsApp com DDD
-                    <input
-                      type="tel"
-                      value={interestPhone}
-                      onChange={(event) => setInterestPhone(event.target.value)}
-                      placeholder="Ex.: (51) 99999-9999"
-                      required
-                    />
-                  </label>
-
-                  <button
-                    type="submit"
-                    className="primary-button"
-                    disabled={interestSubmitting}
-                  >
-                    {interestSubmitting
-                      ? 'Enviando...'
-                      : 'Enviar e continuar pelo WhatsApp'}
-                  </button>
-                </form>
-              </div>
-            )}
+              <button
+                type="submit"
+                className="primary-button"
+                disabled={interestSubmitting}
+              >
+                {interestSubmitting
+                  ? 'Enviando...'
+                  : 'Enviar e continuar pelo WhatsApp'}
+              </button>
+            </form>
           </div>
-        </section>
-
+        )}
         {footer}
         {whatsappButton}
       </main>
