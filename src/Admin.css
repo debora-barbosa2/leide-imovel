@@ -841,6 +841,48 @@
   grid-column: 1 / -1;
 }
 
+.admin-saved-videos {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  color: #555d68;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-saved-videos small {
+  color: var(--admin-muted);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.admin-saved-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+
+.admin-saved-video {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background: #fafbfc;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+}
+
+.admin-saved-video video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: 6px;
+}
+
 .admin-form-footer {
   display: flex;
   flex-wrap: wrap;
