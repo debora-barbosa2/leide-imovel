@@ -621,37 +621,65 @@ async function deleteProperty(propertyId: string) {
   }
 }
 async function deleteVideo(video: { id: string; video_url: string }) {
-  if (!window.confirm('Excluir este vídeo do imóvel?')) return
+  if (loading) return
+
+  const confirmed = window.confirm(
+    'Tem certeza que deseja excluir este vídeo do imóvel? Essa ação não poderá ser desfeita.',
+  )
+
+  if (!confirmed) return
 
   const marker = '/storage/v1/object/public/property-videos/'
-  const path = video.video_url.includes(marker)
-    ? decodeURIComponent(video.video_url.split(marker)[1])
+  const rawPath = video.video_url.includes(marker)
+    ? video.video_url.split(marker)[1].split(/[?#]/)[0]
     : null
 
-  if (path) {
-    const { error } = await supabase.storage
-      .from('property-videos')
-      .remove([path])
+  let path: string | null = null
 
-    if (error) {
-      notify('Erro ao excluir o arquivo: ' + error.message, 'error')
-      return
+  if (rawPath) {
+    try {
+      path = decodeURIComponent(rawPath)
+    } catch {
+      path = rawPath
     }
   }
 
-  const { data, error } = await supabase
-    .from('property_videos')
-    .delete()
-    .eq('id', video.id)
-    .select('id')
+  setLoading(true)
+  notify('Excluindo vídeo...', 'info')
 
-  if (error || !data?.length) {
-    notify('Não foi possível excluir o vídeo. Verifique as permissões do Supabase.', 'error')
-    return
+  try {
+    const { data, error } = await supabase
+      .from('property_videos')
+      .delete()
+      .eq('id', video.id)
+      .select('id')
+
+    if (error || !data?.length) {
+      notify('Não foi possível excluir o vídeo. Verifique as permissões do Supabase.', 'error')
+      return
+    }
+
+    if (path) {
+      const { error: storageError } = await supabase.storage
+        .from('property-videos')
+        .remove([path])
+
+      if (storageError) {
+        notify(
+          'Vídeo removido do imóvel, mas não foi possível excluir o arquivo: ' +
+            storageError.message,
+          'error',
+        )
+        await loadProperties()
+        return
+      }
+    }
+
+    notify('Vídeo excluído com sucesso!', 'success')
+    await loadProperties()
+  } finally {
+    setLoading(false)
   }
-
-  notify('Vídeo excluído com sucesso!', 'success')
-  await loadProperties()
 }
   async function approveSubmission(item: Submission) {
     if (item.status !== 'pending') {
@@ -845,6 +873,8 @@ async function deleteVideo(video: { id: string; video_url: string }) {
 
   const pendingSubmissions = submissions.filter(item => item.status === 'pending')
   const newLeads = leads.filter(lead => lead.status === 'new').length
+  const editingProperty = properties.find(property => property.id === editingId)
+  const savedVideos = editingProperty?.property_videos ?? []
 
   const filteredLeads = useMemo(() => {
     const search = leadSearch.trim().toLowerCase()
@@ -1600,6 +1630,37 @@ async function deleteVideo(video: { id: string; video_url: string }) {
                         {' '}Envie vídeos em MP4 de até 50 MB.
                       </small>
                     </label>
+
+                    {editingId && savedVideos.length > 0 && (
+                      <div className="field-wide admin-saved-videos">
+                        <span>Vídeos já salvos</span>
+
+                        <div className="admin-saved-video-grid">
+                          {savedVideos.map((video, index) => (
+                            <div className="admin-saved-video" key={video.id}>
+                              <video
+                                src={video.video_url}
+                                controls
+                                preload="metadata"
+                              />
+                              <button
+                                type="button"
+                                className="admin-danger-button"
+                                disabled={loading}
+                                aria-label={`Excluir vídeo ${index + 1}`}
+                                onClick={() => deleteVideo(video)}
+                              >
+                                Excluir vídeo
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+
+                        <small>
+                          Ao excluir, o vídeo sai do anúncio e o arquivo é removido do armazenamento.
+                        </small>
+                      </div>
+                    )}
                   </div>
 
                   <div className="admin-form-footer">
