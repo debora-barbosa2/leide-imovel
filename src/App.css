@@ -2706,34 +2706,34 @@ body { font-family: var(--font-sans); color: var(--ink); }
   gap: clamp(34px, 7vw, 96px);
   overflow: hidden;
   background:
-    radial-gradient(circle at 92% 8%, rgba(217, 35, 50, 0.28), transparent 30rem),
-    linear-gradient(135deg, #111 0%, #211d1b 62%, #171313 100%);
-  border-bottom: 0;
-  color: #fff;
+    radial-gradient(circle at 92% 8%, rgba(217, 35, 50, 0.1), transparent 30rem),
+    linear-gradient(135deg, #fff 0%, var(--surface-soft) 62%, #efe9e1 100%);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
 }
 
 .about-banner .section-index {
-  color: #ff6673;
+  color: var(--brand);
 }
 
 .about-banner h1 {
-  color: #fff;
+  color: var(--ink);
 }
 
 .about-banner p {
-  color: rgba(255, 255, 255, 0.76);
+  color: var(--muted);
   font-size: 16px;
 }
 
 .about-banner-logo {
   justify-self: end;
-  width: min(100%, 390px);
+  width: min(100%, 320px);
   aspect-ratio: 1;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(26, 26, 26, 0.12);
   border-radius: 24px;
   background: #000;
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 18px 44px rgba(26, 26, 26, 0.18);
 }
 
 .about-banner-logo img {
@@ -2766,26 +2766,26 @@ body { font-family: var(--font-sans); color: var(--ink); }
 }
 
 .about-process {
-  background: #171313;
-  color: #fff;
+  background: var(--surface-soft);
+  color: var(--ink);
 }
 
 .about-process-heading .eyebrow {
-  color: #ff6673;
+  color: var(--brand);
 }
 
 .about-steps li {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.055);
-  box-shadow: none;
+  border-color: var(--border);
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(26, 26, 26, 0.06);
 }
 
 .about-steps li > span {
-  color: #ff6673;
+  color: var(--brand);
 }
 
 .about-steps p {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
 }
 
 .about-owner {
@@ -2802,7 +2802,7 @@ body { font-family: var(--font-sans); color: var(--ink); }
 
   .about-banner-logo {
     justify-self: center;
-    width: min(100%, 340px);
+    width: min(100%, 300px);
     border-radius: 20px;
   }
 
