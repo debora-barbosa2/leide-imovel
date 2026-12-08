@@ -45,10 +45,6 @@ function App() {
   const [selectedCity, setSelectedCity] = useState('Todas')
   const [maxPrice, setMaxPrice] = useState('')
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null)
-  const [showInterestForm, setShowInterestForm] = useState(false)
-  const [interestName, setInterestName] = useState('')
-  const [interestPhone, setInterestPhone] = useState('')
-  const [interestSubmitting, setInterestSubmitting] = useState(false)
 
   const path = window.location.pathname.replace(/\/$/, '') || '/'
   const whatsappButton = (
@@ -184,73 +180,6 @@ useEffect(() => {
 
     return matchesType && matchesCity && matchesSearch && matchesPrice
   })
-
-  // REGISTRA INTERESSE E ENVIA PARA O WHATSAPP
-  async function handlePropertyInterest(property: Property) {
-    if (interestSubmitting) return
-
-    const cleanPhone = interestPhone.replace(/\D/g, '')
-
-    if (cleanPhone.length < 10) {
-      alert('Informe um número de WhatsApp válido com DDD.')
-      return
-    }
-
-    setInterestSubmitting(true)
-
-    const whatsappMessage = [
-      `Olá! Meu nome é ${interestName.trim()}.`,
-      'Tenho interesse neste imóvel anunciado no site da Leide Imóveis.',
-      '',
-      `Imóvel: ${property.title}`,
-      `Localização: ${getLocation(property)}`,
-      `Valor: ${formatPrice(property.price)}`,
-      `Meu WhatsApp: ${interestPhone}`,
-    ].join('\n')
-
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      whatsappMessage
-    )}`
-
-    // ABRE O WHATSAPP DURANTE A AÇÃO DO USUÁRIO
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
-
-    // REGISTRA O CLIQUE NAS ANÁLISES
-    const { error: analyticsError } = await supabase
-      .from('leide_analytics')
-      .insert({
-        event_type: 'interest_click',
-        property_id: property.id,
-      })
-
-    if (analyticsError) {
-      console.error('Erro ao registrar clique:', analyticsError)
-    }
-
-    // REGISTRA O INTERESSADO NO PAINEL ADMINISTRATIVO
-    const { error } = await supabase.from('leide_leads').insert({
-      name: interestName.trim(),
-      phone: cleanPhone,
-      property_id: property.id,
-      interest: `Interesse no imóvel: ${property.title}`,
-      notes: `Localização: ${getLocation(property)} | Valor: ${formatPrice(property.price)}`,
-      status: 'new',
-    })
-
-    setInterestSubmitting(false)
-
-    if (error) {
-      console.error('Erro ao registrar interesse:', error)
-      alert(`Não foi possível registrar o interesse: ${error.message}`)
-      return
-    }
-
-    setShowInterestForm(false)
-    setInterestName('')
-    setInterestPhone('')
-
-    alert('Interesse registrado com sucesso!')
-  }
 
   function openWhatsApp(message: string) {
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
@@ -438,16 +367,13 @@ useEffect(() => {
   // PÁGINA DE DETALHES DO IMÓVEL
   if (selectedProperty) {
     return (
-      <main>
+      <main className="property-detail-page">
         {header}
 
         <div className="detail-topbar">
           <button
             className="back-button"
-            onClick={() => {
-              setSelectedProperty(null)
-              setShowInterestForm(false)
-            }}
+            onClick={() => setSelectedProperty(null)}
           >
             ← Voltar aos imóveis
           </button>
@@ -458,71 +384,30 @@ useEffect(() => {
         <PropertyDetails
           key={selectedProperty.id}
           property={selectedProperty}
-          onInterest={() => setShowInterestForm(true)}
+          onMoreInfo={() =>
+            openWhatsApp(
+              [
+                'Olá, Leide! Quero mais informações sobre este imóvel anunciado no site.',
+                '',
+                `Imóvel: ${selectedProperty.title}`,
+                `Localização: ${getLocation(selectedProperty)}`,
+                `Valor: ${formatPrice(selectedProperty.price)}`,
+              ].join('\n')
+            )
+          }
+          onScheduleVisit={() =>
+            openWhatsApp(
+              [
+                'Olá, Leide! Gostaria de agendar uma visita a este imóvel anunciado no site.',
+                '',
+                `Imóvel: ${selectedProperty.title}`,
+                `Localização: ${getLocation(selectedProperty)}`,
+                `Valor: ${formatPrice(selectedProperty.price)}`,
+              ].join('\n')
+            )
+          }
         />
 
-        {showInterestForm && (
-          <div className="interest-modal-overlay">
-            <form
-              className="interest-modal"
-              onSubmit={(event) => {
-                event.preventDefault()
-                handlePropertyInterest(selectedProperty)
-              }}
-            >
-              <button
-                type="button"
-                className="interest-modal-close"
-                onClick={() => setShowInterestForm(false)}
-                aria-label="Fechar formulário"
-              >
-                ×
-              </button>
-
-              <span className="section-index">LEIDE IMÓVEIS</span>
-
-              <h2>Vamos conversar?</h2>
-
-              <p>
-                Informe seus dados para que a Leide possa identificar seu
-                interesse e continuar o atendimento.
-              </p>
-
-              <label>
-                Seu nome
-                <input
-                  type="text"
-                  value={interestName}
-                  onChange={(event) => setInterestName(event.target.value)}
-                  placeholder="Digite seu nome"
-                  required
-                  minLength={2}
-                />
-              </label>
-
-              <label>
-                Seu WhatsApp com DDD
-                <input
-                  type="tel"
-                  value={interestPhone}
-                  onChange={(event) => setInterestPhone(event.target.value)}
-                  placeholder="Ex.: (51) 99999-9999"
-                  required
-                />
-              </label>
-
-              <button
-                type="submit"
-                className="primary-button"
-                disabled={interestSubmitting}
-              >
-                {interestSubmitting
-                  ? 'Enviando...'
-                  : 'Enviar e continuar pelo WhatsApp'}
-              </button>
-            </form>
-          </div>
-        )}
         {footer}
         {whatsappButton}
       </main>
@@ -535,13 +420,24 @@ useEffect(() => {
       <main>
         {header}
 
-        <section className="page-banner">
-          <span className="section-index">LEIDE IMÓVEIS</span>
-          <h1>Sobre a Leide Imóveis</h1>
-          <p>
-            Atendimento direto com a corretora para comprar ou vender em
-            Cachoeirinha, Gravataí e Porto Alegre.
-          </p>
+        <section className="page-banner about-banner">
+          <div className="about-banner-copy">
+            <span className="section-index">LEIDE IMÓVEIS</span>
+            <h1>Sobre a Leide Imóveis</h1>
+            <p>
+              Atendimento direto com a corretora para comprar ou vender em
+              Cachoeirinha, Gravataí e Porto Alegre.
+            </p>
+          </div>
+          <div className="about-banner-logo">
+            <img
+              src="/logo-leide.png"
+              alt="Logo da Leide Imóveis"
+              width={1024}
+              height={1024}
+              decoding="async"
+            />
+          </div>
         </section>
 
         <section className="about-page-section">
