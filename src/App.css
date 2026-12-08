@@ -707,6 +707,8 @@ main {
 
 .about-page-photo-wrap {
   position: relative;
+  width: min(100%, 520px);
+  margin-inline: auto;
   padding: 0 20px 20px 0;
   min-width: 0;
 }
@@ -728,9 +730,12 @@ main {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 470px;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center;
+  /* A foto original é vertical (2667x4000): prioriza rosto e tronco
+     em vez de cortar pelo centro e deixar o rosto pequeno. */
+  object-position: 50% 18%;
   background: #e4e0da;
 }
 
@@ -1185,10 +1190,6 @@ main {
     gap: 35px;
   }
 
-  .about-page-photo {
-    height: 390px;
-  }
-
   .announce-section {
     padding: 65px 5%;
     gap: 35px;
@@ -1351,10 +1352,6 @@ main {
     grid-template-columns: 1fr;
     padding: 50px 5%;
     gap: 35px;
-  }
-
-  .about-page-photo {
-    height: 350px;
   }
 
   .about-page-copy h2 {
@@ -1552,10 +1549,6 @@ main {
   .about-page-section {
     grid-template-columns: 1fr 1fr;
     gap: 30px;
-  }
-
-  .about-page-photo {
-    height: 350px;
   }
 
   .about-values {
@@ -1904,7 +1897,7 @@ main {
   }
 
   .about-page-photo-wrap {
-    width: 100%;
+    width: min(100%, 440px);
     padding: 0 12px 12px 0;
   }
 
@@ -1913,6 +1906,7 @@ main {
     height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: 50% 18%;
   }
 
   .about-page-copy h2 {
