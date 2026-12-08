@@ -12,6 +12,13 @@ const LEIDE_PHOTO_URL =
   'https://watowpzuhbdxwmhuoews.supabase.co/storage/v1/object/public/property-images/leide-profile.jpeg'
 const ADMIN_URL = '/admin'
 
+// Destaques editáveis da página Sobre.
+const ABOUT_HIGHLIGHTS = [
+  { value: '15 anos', label: 'de experiência' },
+  { value: '+1.000', label: 'atendimentos' },
+  { value: 'CRECI 060997', label: 'corretora responsável' },
+]
+
 type Property = {
   id: string
   type: string
@@ -530,8 +537,11 @@ useEffect(() => {
 
         <section className="page-banner">
           <span className="section-index">LEIDE IMÓVEIS</span>
-          <h1>Sobre a empresa</h1>
-          <p>Conheça quem acompanha você na busca pelo seu próximo imóvel.</p>
+          <h1>Sobre a Leide Imóveis</h1>
+          <p>
+            Atendimento direto com a corretora para comprar ou vender em
+            Cachoeirinha, Gravataí e Porto Alegre.
+          </p>
         </section>
 
         <section className="about-page-section">
@@ -548,23 +558,35 @@ useEffect(() => {
           </div>
 
           <div className="about-page-copy">
-            <span className="eyebrow">PRAZER, SOU A LEIDE</span>
+            <span className="eyebrow">
+              LEIDE GOMES FREITAS · CORRETORA RESPONSÁVEL
+            </span>
 
             <h2>
-              Mais do que encontrar um imóvel,
-              <span> é acompanhar uma nova etapa.</span>
+              Prazer, sou a Leide.
+              <span> Te acompanho na compra ou venda do teu imóvel.</span>
             </h2>
 
             <p>
-              A Leide Imóveis acredita que encontrar um imóvel é uma decisão
-              importante. Por isso, o atendimento é conduzido com atenção,
-              transparência e cuidado em cada etapa da negociação.
+              Sou a corretora responsável pela Leide Imóveis e faço o
+              atendimento direto com quem quer comprar ou vender um imóvel em
+              Cachoeirinha, Gravataí e Porto Alegre.
             </p>
 
             <p>
-              Nosso objetivo é ajudar você a encontrar uma opção que faça
-              sentido para suas necessidades, seus planos e seu momento de vida.
+              Começo entendendo o teu objetivo e o teu orçamento, apresento
+              opções que fazem sentido para o teu momento e acompanho as
+              visitas, a negociação e a documentação até a conclusão.
             </p>
+
+            <ul className="about-highlights" aria-label="Destaques da Leide">
+              {ABOUT_HIGHLIGHTS.map((highlight) => (
+                <li key={highlight.value}>
+                  <strong>{highlight.value}</strong>
+                  <span>{highlight.label}</span>
+                </li>
+              ))}
+            </ul>
 
             <button
               className="primary-button"
@@ -579,24 +601,57 @@ useEffect(() => {
           </div>
         </section>
 
-        <section className="about-values">
-          <div>
-            <span>01</span>
-            <h3>Atendimento próximo</h3>
-            <p>Uma conversa clara e atenta às necessidades de cada cliente.</p>
+        <section className="about-process" aria-labelledby="about-process-title">
+          <div className="about-process-heading">
+            <span className="eyebrow">COMO EU TRABALHO</span>
+            <h2 id="about-process-title">Um caminho claro, do primeiro contato à assinatura.</h2>
           </div>
 
+          <ol className="about-steps">
+            <li>
+              <span>01</span>
+              <h3>Entendo teu objetivo</h3>
+              <p>Conversamos sobre o que tu procura, onde quer morar e quanto pretende investir.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <h3>Seleciono as opções</h3>
+              <p>Separo imóveis compatíveis com o teu perfil, sem te fazer perder tempo com opções fora do que tu busca.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <h3>Acompanho as visitas</h3>
+              <p>Estou contigo nas visitas e esclareço as dúvidas sobre cada imóvel e sobre a negociação.</p>
+            </li>
+            <li>
+              <span>04</span>
+              <h3>Apoio até a conclusão</h3>
+              <p>Ajudo na negociação e acompanho as etapas de documentação até a compra ser concluída.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section className="about-owner">
           <div>
-            <span>02</span>
-            <h3>Transparência</h3>
-            <p>Informações apresentadas com clareza durante a negociação.</p>
+            <span className="eyebrow">PARA PROPRIETÁRIOS</span>
+            <h2>Quer vender teu imóvel?</h2>
+            <p>
+              Também acompanho proprietários na venda: ajudo a apresentar e
+              divulgar o imóvel, atendo os interessados e conduzo a negociação
+              contigo até a conclusão.
+            </p>
           </div>
 
-          <div>
-            <span>03</span>
-            <h3>Acompanhamento</h3>
-            <p>Suporte ao cliente durante as etapas de escolha e compra.</p>
-          </div>
+          <button
+            className="primary-button"
+            onClick={() =>
+              openWhatsApp(
+                'Olá, Leide! Quero vender meu imóvel e gostaria de conversar sobre os próximos passos.'
+              )
+            }
+          >
+            Quero vender meu imóvel <span>↗</span>
+          </button>
         </section>
 
         {footer}

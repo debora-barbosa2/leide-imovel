@@ -758,40 +758,132 @@ main {
   margin: 0 0 17px;
 }
 
-.about-page-copy .primary-button {
-  margin-top: 12px;
-}
-
-.about-values {
-  padding: 55px 7% 75px;
+.about-highlights {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 35px;
-  background: #f5f3ef;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 640px;
+  margin: 28px 0 8px;
+  padding: 0;
+  list-style: none;
 }
 
-.about-values > div {
-  padding-top: 20px;
-  border-top: 2px solid var(--brand);
+.about-highlights li {
+  min-width: 0;
+  padding: 18px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--brand);
+  border-radius: var(--radius-md);
 }
 
-.about-values span {
+.about-highlights strong,
+.about-highlights span {
+  display: block;
+}
+
+.about-highlights strong {
+  color: var(--ink);
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.about-highlights span {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about-page-copy .primary-button {
+  margin-top: 20px;
+}
+
+.about-process {
+  padding: clamp(56px, 7vw, 88px) 7%;
+  background: var(--surface-soft);
+}
+
+.about-process-heading {
+  max-width: 720px;
+  margin-bottom: 38px;
+}
+
+.about-process-heading .eyebrow,
+.about-owner .eyebrow {
+  color: var(--brand);
+}
+
+.about-process-heading h2,
+.about-owner h2 {
+  margin-top: 16px;
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+}
+
+.about-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-steps li {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 18px rgba(26, 26, 26, 0.05);
+}
+
+.about-steps li > span {
   color: var(--brand);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
-.about-values h3 {
-  margin: 15px 0 9px;
+.about-steps h3 {
+  margin: 16px 0 10px;
   font-size: 19px;
+  line-height: 1.25;
 }
 
-.about-values p {
+.about-steps p,
+.about-owner p {
   margin: 0;
-  color: #77716b;
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 14px;
   line-height: 1.8;
+}
+
+.about-owner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(28px, 6vw, 72px);
+  padding: clamp(52px, 7vw, 84px) 7%;
+  background: var(--surface);
+}
+
+.about-owner > div {
+  max-width: 720px;
+}
+
+.about-owner p {
+  max-width: 640px;
+  margin-top: 18px;
+}
+
+.about-owner .primary-button {
+  white-space: nowrap;
 }
 
 /* ANUNCIAR IMÓVEL */
@@ -1359,10 +1451,22 @@ main {
     letter-spacing: -1.5px;
   }
 
-  .about-values {
+  .about-highlights {
     grid-template-columns: 1fr;
+  }
+
+  .about-process,
+  .about-owner {
     padding: 45px 5%;
-    gap: 28px;
+  }
+
+  .about-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .about-owner {
+    grid-template-columns: 1fr;
+    align-items: start;
   }
 
   .announce-section {
@@ -1551,8 +1655,14 @@ main {
     gap: 30px;
   }
 
-  .about-values {
-    gap: 22px;
+  .about-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .about-owner {
+    grid-template-columns: 1fr;
+    align-items: start;
   }
 
   .announce-section {
@@ -1920,15 +2030,48 @@ main {
     line-height: 1.8;
   }
 
-  .about-values {
-    display: flex;
-    flex-direction: column;
-    padding: 40px 5%;
-    gap: 28px;
+  .about-highlights {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .about-values h3 {
+  .about-highlights li {
+    padding: 15px 16px;
+  }
+
+  .about-process,
+  .about-owner {
+    padding: 42px 5%;
+  }
+
+  .about-process-heading h2,
+  .about-owner h2 {
+    font-size: 34px;
+    letter-spacing: -1.4px;
+  }
+
+  .about-steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .about-steps li {
+    padding: 20px;
+  }
+
+  .about-steps h3 {
     font-size: 18px;
+  }
+
+  .about-owner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 26px;
+  }
+
+  .about-owner .primary-button {
+    width: 100%;
+    white-space: normal;
   }
 
   /* ANUNCIAR */
