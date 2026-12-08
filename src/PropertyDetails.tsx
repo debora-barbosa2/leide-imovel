@@ -34,10 +34,12 @@ const money = (value: number) =>
 
 export default function PropertyDetails({
   property,
-  onInterest,
+  onMoreInfo,
+  onScheduleVisit,
 }: {
   property: PropertyDetailsData
-  onInterest: () => void
+  onMoreInfo: () => void
+  onScheduleVisit: () => void
 }) {
   const media = useMemo(() => {
     const imageList = [...(property.property_images ?? property.images ?? [])]
@@ -100,29 +102,39 @@ export default function PropertyDetails({
 
   return (
     <div className="pd">
-      {/* Galeria: foto principal grande + miniaturas */}
-      {media.length > 0 && current && (
-        <section className="pd-gallery">
-          {current.type === 'video' ? (
-            <div className="pd-main pd-main-video">
-              <video src={current.url} controls playsInline preload="metadata" />
-              {media.length > 1 && (
-                <span className="pd-counter">{index + 1} / {media.length}</span>
-              )}
-            </div>
-          ) : (
-            <button type="button" className="pd-main" onClick={() => setLightbox(true)} aria-label="Ampliar foto">
-              <img src={current.url} alt={property.title} />
-              {media.length > 1 && (
-                <span className="pd-counter">{index + 1} / {media.length}</span>
-              )}
-            </button>
-          )}
-          {media.length > 1 && (
-            <>
-              <button type="button" className="pd-arrow pd-arrow-left" onClick={prev} aria-label="Foto anterior">‹</button>
-              <button type="button" className="pd-arrow pd-arrow-right" onClick={next} aria-label="Próxima foto">›</button>
-              <div className="pd-thumbs">
+      <section className="pd-hero">
+        <div className="pd-hero-inner">
+          <div className="pd-gallery-column">
+            {media.length > 0 && current ? (
+              <section className="pd-gallery" aria-label="Fotos e vídeos do imóvel">
+                {current.type === 'video' ? (
+                  <div className="pd-main pd-main-video">
+                    <video src={current.url} controls playsInline preload="metadata" />
+                    {media.length > 1 && (
+                      <span className="pd-counter">{index + 1} / {media.length}</span>
+                    )}
+                  </div>
+                ) : (
+                  <button type="button" className="pd-main" onClick={() => setLightbox(true)} aria-label="Ampliar foto">
+                    <img src={current.url} alt={property.title} />
+                    {media.length > 1 && (
+                      <span className="pd-counter">{index + 1} / {media.length}</span>
+                    )}
+                  </button>
+                )}
+                {media.length > 1 && (
+                  <>
+                    <button type="button" className="pd-arrow pd-arrow-left" onClick={prev} aria-label="Foto anterior">‹</button>
+                    <button type="button" className="pd-arrow pd-arrow-right" onClick={next} aria-label="Próxima foto">›</button>
+                  </>
+                )}
+              </section>
+            ) : (
+              <div className="pd-gallery-placeholder">Fotos e vídeos deste imóvel em breve</div>
+            )}
+
+            {media.length > 1 && (
+              <div className="pd-thumbs" aria-label="Miniaturas do imóvel">
                 {media.map((item, i) => (
                   <button
                     key={`${item.url}-${i}`}
@@ -130,6 +142,7 @@ export default function PropertyDetails({
                     className={i === index ? 'pd-thumb pd-thumb-active' : 'pd-thumb'}
                     onClick={() => setIndex(i)}
                     aria-label={item.type === 'video' ? 'Vídeo do imóvel' : `Foto ${i + 1}`}
+                    aria-current={i === index ? 'true' : undefined}
                   >
                     {item.type === 'video' ? (
                       <span className="pd-thumb-video">▶ Vídeo</span>
@@ -139,16 +152,48 @@ export default function PropertyDetails({
                   </button>
                 ))}
               </div>
-            </>
-          )}
-        </section>
-      )}
+            )}
+          </div>
 
-      {media.length === 0 && (
-        <div className="pd-gallery-placeholder">Fotos e vídeos deste imóvel em breve</div>
-      )}
+          <aside className="pd-card" aria-label="Resumo e contato do imóvel">
+            <div className="pd-card-price">
+              <span>Valor de venda</span>
+              <strong>{money(property.price)}</strong>
+            </div>
 
-      {/* Lightbox em tela cheia */}
+            <div className="pd-card-body">
+              <p className="pd-place">
+                {[property.neighborhood, property.city].filter(Boolean).join(' · ')}
+              </p>
+              <p className="pd-type">{property.type}</p>
+
+              {features.length > 0 && (
+                <ul className="pd-features" aria-label="Características do imóvel">
+                  {features.map((f) => (
+                    <li key={f.label} title={f.title}>
+                      <PropertyFeatureIcon name={f.icon} />
+                      <span>{f.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="pd-actions">
+                <button type="button" className="pd-action pd-action-secondary" onClick={onMoreInfo}>
+                  Mais informações
+                </button>
+                <button type="button" className="pd-action pd-action-secondary" onClick={onScheduleVisit}>
+                  Agendar visita
+                </button>
+                <button type="button" className="pd-action pd-action-whatsapp" onClick={onMoreInfo}>
+                  Enviar WhatsApp
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       {lightbox && current?.type === 'image' && (
         <div className="pd-lightbox" onClick={() => setLightbox(false)} role="dialog" aria-label="Foto ampliada">
           <img src={current.url} alt={property.title} />
@@ -158,52 +203,42 @@ export default function PropertyDetails({
         </div>
       )}
 
-      {/* Título, preço e características */}
-      <section className="pd-head">
-        <div>
+      <div className="pd-content">
+        <section className="pd-section pd-description-section">
+          <span className="pd-eyebrow">{[property.type, property.neighborhood, property.city].filter(Boolean).join(' · ')}</span>
           <h1>{property.title}</h1>
-          <p className="pd-place">
-            {[property.type, property.neighborhood, property.city].filter(Boolean).join(' · ')}
-          </p>
-          {features.length > 0 && (
-            <ul className="pd-features" aria-label="Características do imóvel">
-              {features.map((f) => (
-                <li key={f.label} title={f.title}>
-                  <PropertyFeatureIcon name={f.icon} />
-                  <span>{f.label}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div className="pd-buybox">
-          <strong>{money(property.price)}</strong>
-          <button type="button" className="pd-whatsapp" onClick={onInterest}>
-            Tenho interesse neste imóvel
-          </button>
-        </div>
-      </section>
-
-      {/* Descrição embaixo, coluna estreita de leitura */}
-      <section className="pd-section">
           <h2>Sobre este imóvel</h2>
-          <p className="pd-description">{property.description || 'Entre em contato para saber mais sobre este imóvel.'}</p>
-      </section>
+          <p className="pd-description">{property.description || 'Entre em contato pelo WhatsApp para saber mais sobre este imóvel.'}</p>
+        </section>
 
-      {/* Localização: mapa + botão GPS */}
-      <section className="pd-section">
-        <h2>Localização</h2>
-        {property.address?.trim() && <p className="pd-address">{property.address}</p>}
-        <div className="pd-map">
-          <iframe title="Mapa do imóvel" src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-        </div>
-        <a className="pd-gps" href={mapsLink} target="_blank" rel="noreferrer">
-          Abrir no GPS
-        </a>
-        {!property.address?.trim() && (
-          <p className="pd-map-note">Localização aproximada pela região. O endereço exato aparece aqui quando for preenchido no cadastro do imóvel.</p>
-        )}
-      </section>
+        <section className="pd-section pd-location-section">
+          <div className="pd-location-heading">
+            <div>
+              <span className="pd-eyebrow">ONDE FICA</span>
+              <h2>Localização</h2>
+              {property.address?.trim() ? (
+                <p className="pd-address">{property.address}</p>
+              ) : (
+                <p className="pd-address">{[property.neighborhood, property.city].filter(Boolean).join(' · ')}</p>
+              )}
+            </div>
+            <a className="pd-gps" href={mapsLink} target="_blank" rel="noreferrer">
+              Abrir no GPS
+            </a>
+          </div>
+          <div className="pd-map">
+            <iframe title="Mapa do imóvel" src={mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          </div>
+          {!property.address?.trim() && (
+            <p className="pd-map-note">Localização aproximada pela região. O endereço exato aparece aqui quando for preenchido no cadastro do imóvel.</p>
+          )}
+        </section>
+      </div>
+
+      <div className="pd-mobile-actions" aria-label="Contato rápido pelo WhatsApp">
+        <button type="button" onClick={onMoreInfo}>Mais informações</button>
+        <button type="button" className="pd-mobile-whatsapp" onClick={onScheduleVisit}>Agendar visita</button>
+      </div>
     </div>
   )
 }
