@@ -540,6 +540,10 @@ useEffect(() => {
               src={LEIDE_PHOTO_URL}
               alt="Leide, responsável pela Leide Imóveis"
               className="about-page-photo"
+              width={2667}
+              height={4000}
+              decoding="async"
+              fetchPriority="high"
             />
           </div>
 
