@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import './PropertyDetails.css'
+import PropertyFeatureIcon, { type PropertyFeatureIconName } from './PropertyFeatureIcon'
 
 // Tipos no mesmo formato do site (conferidos no Admin.tsx colado em 2026-12-07).
 // `address` é opcional: hoje está nulo no Supabase, então o mapa usa
@@ -82,12 +83,20 @@ export default function PropertyDetails({
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${locationQuery}`
 
 
-  const features = [
-    property.type !== 'Terreno' && property.bedrooms > 0 && `${property.bedrooms} quarto(s)`,
-    property.type !== 'Terreno' && property.bathrooms > 0 && `${property.bathrooms} banheiro(s)`,
-    property.type !== 'Terreno' && property.parking > 0 && `${property.parking} vaga(s)`,
-    property.area ? `${property.area} m²` : null,
-  ].filter(Boolean) as string[]
+  const features: { icon: PropertyFeatureIconName; label: string; title: string }[] = [
+    ...(property.type !== 'Terreno' && property.bedrooms > 0
+      ? [{ icon: 'bedrooms' as const, label: `${property.bedrooms} quarto(s)`, title: 'Quartos' }]
+      : []),
+    ...(property.type !== 'Terreno' && property.bathrooms > 0
+      ? [{ icon: 'bathrooms' as const, label: `${property.bathrooms} banheiro(s)`, title: 'Banheiros' }]
+      : []),
+    ...(property.type !== 'Terreno' && property.parking > 0
+      ? [{ icon: 'parking' as const, label: `${property.parking} vaga(s)`, title: 'Vagas' }]
+      : []),
+    ...(property.area
+      ? [{ icon: 'area' as const, label: `${property.area} m²`, title: 'Área' }]
+      : []),
+  ]
 
   return (
     <div className="pd">
@@ -157,8 +166,13 @@ export default function PropertyDetails({
             {[property.type, property.neighborhood, property.city].filter(Boolean).join(' · ')}
           </p>
           {features.length > 0 && (
-            <ul className="pd-features">
-              {features.map((f) => <li key={f}>{f}</li>)}
+            <ul className="pd-features" aria-label="Características do imóvel">
+              {features.map((f) => (
+                <li key={f.label} title={f.title}>
+                  <PropertyFeatureIcon name={f.icon} />
+                  <span>{f.label}</span>
+                </li>
+              ))}
             </ul>
           )}
         </div>

@@ -4,6 +4,7 @@ import './App.css'
 import { supabase } from './lib/supabase'
 import Admin from './Admin'
 import PropertyDetails from './PropertyDetails'
+import PropertyFeatureIcon from './PropertyFeatureIcon'
 
 
 const WHATSAPP_NUMBER = '5551985255054'
@@ -290,17 +291,31 @@ useEffect(() => {
             {formatPrice(property.price)}
           </strong>
 
-          <div className="property-details">
+          <ul className="property-details" aria-label="Características do imóvel">
             {property.type !== 'Terreno' && (
               <>
-                <span>{property.bedrooms ?? 0} quartos</span>
-                <span>{property.bathrooms ?? 0} banheiros</span>
-                <span>{property.parking ?? 0} vagas</span>
+                <li title="Quartos">
+                  <PropertyFeatureIcon name="bedrooms" />
+                  <span>{property.bedrooms ?? 0} quartos</span>
+                </li>
+                <li title="Banheiros">
+                  <PropertyFeatureIcon name="bathrooms" />
+                  <span>{property.bathrooms ?? 0} banheiros</span>
+                </li>
+                <li title="Vagas">
+                  <PropertyFeatureIcon name="parking" />
+                  <span>{property.parking ?? 0} vagas</span>
+                </li>
               </>
             )}
 
-            {property.area ? <span>{property.area} m²</span> : null}
-          </div>
+            {property.area ? (
+              <li title="Área">
+                <PropertyFeatureIcon name="area" />
+                <span>{property.area} m²</span>
+              </li>
+            ) : null}
+          </ul>
 
           <button
             type="button"

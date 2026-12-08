@@ -1,6 +1,6 @@
 
 :root {
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-sans);
   color: #191919;
   background: #fff;
   font-synthesis: none;
@@ -92,7 +92,7 @@ main {
 
 .brand-red,
 .footer-brand span {
-  color: red;
+  color: var(--brand);
 }
 
 .navigation {
@@ -118,8 +118,8 @@ main {
 
 .navigation a:hover,
 .navigation a.active {
-  color: red;
-  border-bottom-color: red;
+  color: var(--brand);
+  border-bottom-color: var(--brand);
 }
 
 .header-contact {
@@ -128,12 +128,12 @@ main {
 }
 
 .header-contact:hover {
-  color: red;
-  border-color: red;
+  color: var(--brand);
+  border-color: var(--brand);
 }
 
 .header-contact span {
-  color: red;
+  color: var(--brand);
   margin-left: 9px;
 }
 
@@ -163,7 +163,7 @@ main {
 .eyebrow-line {
   width: 27px;
   height: 2px;
-  background: red;
+  background: var(--brand);
 }
 
 .hero h1 {
@@ -188,7 +188,7 @@ main {
   justify-content: center;
   gap: 28px;
   border: 0;
-  background: red;
+  background: var(--brand);
   color: #fff;
   padding: 16px 21px;
   font-size: 12px;
@@ -198,7 +198,7 @@ main {
 }
 
 .primary-button:hover {
-  background: red;
+  background: var(--brand);
   transform: translateY(-2px);
 }
 
@@ -213,7 +213,7 @@ main {
 }
 
 .note-number {
-  color: red;
+  color: var(--brand);
   font-size: 13px;
   font-weight: 800;
 }
@@ -262,7 +262,7 @@ main {
 
 .hero-image-placeholder span,
 .property-image-placeholder span {
-  color: red;
+  color: var(--brand);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -292,7 +292,7 @@ main {
   position: absolute;
   left: -28px;
   bottom: 90px;
-  background: red;
+  background: var(--brand);
   color: #fff;
   padding: 18px 22px;
   font-size: 12px;
@@ -316,7 +316,7 @@ main {
 }
 
 .home-search-heading .section-index {
-  color: red;
+  color: var(--brand);
 }
 
 .home-search-heading h2 {
@@ -363,7 +363,7 @@ main {
 
 .search-input input:focus,
 .search-select select:focus {
-  border-bottom-color: red;
+  border-bottom-color: var(--brand);
 }
 
 .search-button {
@@ -377,7 +377,7 @@ main {
 }
 
 .search-button:hover {
-  background: red;
+  background: var(--brand);
 }
 
 .properties-section {
@@ -402,7 +402,7 @@ main {
 
 .section-top h2 span,
 .about-page-copy h2 span {
-  color: red;
+  color: var(--brand);
 }
 
 .section-top-action {
@@ -417,7 +417,7 @@ main {
 }
 
 .text-link {
-  color: red;
+  color: var(--brand);
   font-size: 11px;
   font-weight: 800;
 }
@@ -473,7 +473,7 @@ main {
   right: 14px;
   top: 14px;
   padding: 8px 10px;
-  background: #d92332;
+  background: var(--brand);
   color: #fff;
   font-size: 9px;
   font-weight: 800;
@@ -486,7 +486,7 @@ main {
 }
 
 .property-type {
-  color: red;
+  color: var(--brand);
   font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
@@ -541,7 +541,7 @@ main {
 }
 
 .property-link:hover {
-  background: #d92332;
+  background: var(--brand);
 }
 
 .empty-result {
@@ -573,7 +573,7 @@ main {
 }
 
 .outline-button span {
-  color: #d92332;
+  color: var(--brand);
 }
 
 .home-announce {
@@ -621,11 +621,11 @@ main {
 }
 
 .light-button span {
-  color: #d92332;
+  color: var(--brand);
 }
 
 .light-button:hover {
-  background: #d92332;
+  background: var(--brand);
   color: #fff;
 }
 
@@ -638,7 +638,7 @@ main {
 }
 
 .page-banner .section-index {
-  color: #d92332;
+  color: var(--brand);
 }
 
 .page-banner h1 {
@@ -681,7 +681,7 @@ main {
 }
 
 .catalog-heading .section-index {
-  color: #d92332;
+  color: var(--brand);
 }
 
 .catalog-heading h2 {
@@ -718,8 +718,8 @@ main {
   bottom: 0;
   width: 75%;
   height: 75%;
-  border-right: 2px solid #d92332;
-  border-bottom: 2px solid #d92332;
+  border-right: 2px solid var(--brand);
+  border-bottom: 2px solid var(--brand);
   pointer-events: none;
 }
 
@@ -735,7 +735,7 @@ main {
 }
 
 .about-page-copy .eyebrow {
-  color: #d92332;
+  color: var(--brand);
 }
 
 .about-page-copy h2 {
@@ -767,11 +767,11 @@ main {
 
 .about-values > div {
   padding-top: 20px;
-  border-top: 2px solid #d92332;
+  border-top: 2px solid var(--brand);
 }
 
 .about-values span {
-  color: #d92332;
+  color: var(--brand);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -805,7 +805,7 @@ main {
 }
 
 .announce-number {
-  color: #d92332;
+  color: var(--brand);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -845,7 +845,7 @@ main {
 }
 
 .announce-side li::marker {
-  color: #d92332;
+  color: var(--brand);
   font-weight: 800;
 }
 
@@ -864,7 +864,7 @@ main {
 }
 
 .contact-card > span {
-  color: #d92332;
+  color: var(--brand);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -2190,7 +2190,7 @@ main {
 }
 
 .detail-carousel-arrow:hover {
-  background: #d92332;
+  background: var(--brand);
   transform: translateY(-50%) scale(1.06);
 }
 
@@ -2223,7 +2223,7 @@ main {
   padding: 3px 2px 9px;
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: #d92332 #e8e5e0;
+  scrollbar-color: var(--brand) #e8e5e0;
 }
 
 .detail-carousel-thumb {
@@ -2245,7 +2245,7 @@ main {
 }
 
 .detail-carousel-thumb.active {
-  border-color: #d92332;
+  border-color: var(--brand);
   opacity: 1;
 }
 
@@ -2446,4 +2446,117 @@ main {
     right: 18px;
     bottom: 18px;
   }
+}
+
+/* Refinamento visual: padronização de fonte, cores, espaçamento e cards */
+body { font-family: var(--font-sans); color: var(--ink); }
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--border);
+  box-shadow: 0 6px 24px rgba(26, 26, 26, 0.05);
+}
+.navigation a { color: var(--ink-soft); font-size: 12px; letter-spacing: 0.02em; }
+.header-contact,
+.primary-button,
+.property-link,
+.outline-button,
+.light-button,
+.search-button {
+  min-height: 48px;
+  border-radius: var(--radius-sm);
+}
+.header-contact { display: inline-flex; align-items: center; border-color: var(--ink); }
+.primary-button { background: var(--brand); }
+.primary-button:hover { background: var(--brand-dark); }
+.home-search-section,
+.catalog-filters {
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+.search-input input,
+.search-select select,
+.catalog-filters input,
+.catalog-filters select {
+  min-height: 48px;
+  font-size: 15px;
+}
+.search-input input:focus,
+.search-select select:focus,
+.catalog-filters input:focus,
+.catalog-filters select:focus {
+  border-bottom-color: var(--brand);
+  box-shadow: 0 1px 0 var(--brand);
+}
+.properties-section,
+.catalog-section { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(64px, 8vw, 100px); }
+.property-grid { gap: 28px 24px; align-items: stretch; }
+.property-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 18px rgba(26, 26, 26, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.property-card:hover,
+.property-card:focus-within {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+.property-image { height: auto; aspect-ratio: 4 / 3; background: var(--surface-soft); }
+.property-image img { width: 100%; height: 100%; object-fit: cover; }
+.property-number,
+.property-sale-tag { border-radius: 999px; }
+.property-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+  border-bottom: 0;
+}
+.property-info h3 { font-size: 20px; line-height: 1.25; }
+.property-location { font-size: 14px; line-height: 1.45; color: var(--muted); }
+.property-price { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
+.property-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.property-details li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.property-details span + span { padding-left: 0; border-left: 0; }
+.property-link {
+  align-self: flex-start;
+  margin-top: auto;
+  justify-content: center;
+  min-width: 148px;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .property-info { padding: 18px; }
+  .property-link { width: 100%; }
+  .navigation a { min-height: 44px; display: inline-flex; align-items: center; }
 }
