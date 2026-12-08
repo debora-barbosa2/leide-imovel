@@ -6,8 +6,9 @@
 
 .pd-hero {
   background:
-    radial-gradient(circle at 88% 0%, rgba(217, 35, 50, 0.22), transparent 34rem),
-    linear-gradient(135deg, #111 0%, #211d1b 58%, #171313 100%);
+    radial-gradient(circle at 88% 0%, rgba(217, 35, 50, 0.1), transparent 34rem),
+    linear-gradient(135deg, #fff 0%, var(--surface-soft) 58%, #efe9e1 100%);
+  border-bottom: 1px solid var(--border);
   padding: clamp(24px, 4vw, 52px) 5% clamp(34px, 5vw, 64px);
 }
 
@@ -38,7 +39,7 @@
   overflow: hidden;
   background: #050505;
   position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 18px 44px rgba(26, 26, 26, 0.16);
 }
 
 .pd-main img,
@@ -111,7 +112,7 @@
   border-radius: 14px;
   overflow: hidden;
   cursor: pointer;
-  background: #2a2522;
+  background: #e9e3da;
 }
 
 .pd-thumb img {
@@ -131,26 +132,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #111;
-  color: #fff;
+  background: #f1eee9;
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
 }
 
 .pd-gallery-placeholder {
-  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border: 1px dashed var(--border-strong);
   border-radius: 20px;
   padding: 72px 24px;
   text-align: center;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  background: #fff;
 }
 
 .pd-card {
   overflow: hidden;
   background: #fff;
+  border: 1px solid var(--border);
   border-radius: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 18px 44px rgba(26, 26, 26, 0.12);
 }
 
 .pd-card-price {
@@ -375,15 +377,17 @@
   align-items: center;
   justify-content: center;
   padding: 12px 20px;
+  border: 1px solid var(--brand);
   border-radius: 12px;
-  background: #111;
-  color: #fff;
+  background: #fff;
+  color: var(--brand);
   font-weight: 800;
   text-decoration: none;
 }
 
 .pd-gps:hover {
   background: var(--brand);
+  color: #fff;
 }
 
 .pd-map-note {
@@ -476,13 +480,14 @@
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(17, 17, 17, 0.97);
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.24);
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -10px 30px rgba(26, 26, 26, 0.12);
   }
 
   .pd-mobile-actions button {
     min-height: 50px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    border: 1px solid var(--border-strong);
     border-radius: 11px;
     background: #fff;
     color: #111;
