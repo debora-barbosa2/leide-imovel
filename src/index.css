@@ -1,9 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #171717;
-  background: #f5f3ef;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ink: #1a1a1a;
+  --ink-soft: #3f3a36;
+  --muted: #6f6a64;
+  --brand: #d92332;
+  --brand-dark: #b91c2a;
+  --surface: #ffffff;
+  --surface-soft: #f7f5f1;
+  --border: #e6e1da;
+  --border-strong: #d8d2ca;
+  --whatsapp: #1faa55;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --shadow-card: 0 10px 30px rgba(26, 26, 26, 0.08);
+  --shadow-card-hover: 0 16px 40px rgba(26, 26, 26, 0.13);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--surface-soft);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -25,6 +40,10 @@ html {
 body {
   min-width: 320px;
   min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.5;
 }
 
 a {
@@ -34,6 +53,28 @@ a {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(217, 35, 50, 0.45);
+  outline-offset: 3px;
+}
+
+.property-feature-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

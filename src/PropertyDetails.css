@@ -86,3 +86,35 @@
   .pd-map iframe { height: 300px; }
   .pd-thumb { width: 78px; height: 58px; }
 }
+
+/* Ícones e padronização com o restante do site */
+.pd-head { border-color: var(--border); box-shadow: var(--shadow-card); }
+.pd-place { color: var(--muted); font-size: 15px; }
+.pd-features li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.pd-buybox strong { font-size: 30px; letter-spacing: -0.02em; }
+.pd-whatsapp,
+.pd-gps {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+.pd-whatsapp { background: var(--whatsapp); }
+.pd-map { border-color: var(--border); }
+.pd-thumb-active { border-color: var(--brand); }
+@media (max-width: 640px) {
+  .pd { padding: 12px; gap: 22px; }
+  .pd-head { padding: 20px; }
+  .pd-gps { width: 100%; }
+}
